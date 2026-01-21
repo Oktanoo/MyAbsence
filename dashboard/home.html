@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+  </style>
+</head>
+<body class="min-h-screen" style="background: linear-gradient(180deg, #0084ff 0%, #bfeaff 45%, #ffffff 100%);">
+  <div class="mx-auto max-w-md min-h-screen relative flex flex-col">
+
+    <header class="px-6 pt-6 pb-4 flex items-center justify-between text-white">
+      <div class="leading-tight">
+        <div class="text-2xl font-extrabold">Good Morning</div>
+        <div id="user-name-header" class="text-xs text-white/80 mt-1">Oktanoo</div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        
+        <button id="notification-btn" class="relative w-10 h-10 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm hover:bg-white/30 transition-all shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 text-white">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+          </svg>
+          <span class="badge hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold"></span>
+        </button>
+
+        <div class="w-11 h-11 rounded-full bg-white/80 flex items-center justify-center text-blue-700 font-semibold shadow-sm border border-white/50">O</div>
+      </div>
+    </header>
+    <div class="px-6 pt-3 pb-8">
+      <div class="p-4 bg-gradient-to-r from-blue-400 to-blue-500 rounded-2xl text-white shadow-lg">
+        <div class="flex gap-3">
+          <div class="flex-shrink-0 text-2xl">💡</div>
+          <div>
+            <div class="text-sm font-bold mb-1">Today's Tips</div>
+            <div class="text-xs font-medium leading-relaxed">
+              Minumlah air putih secara teratur. Produktivitas terbaik datang dari tubuh yang sehat!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-6 pb-28">
+      <div class="w-full bg-white rounded-[40px] p-6 mx-auto -mt-5 shadow-2xl relative z-10">
+        
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-sm font-semibold text-gray-700">Overview</div>
+          <div class="text-xs text-gray-500" id="summary-date">--/--/----</div>
+          <div class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-lg" id="summary-day">Monday</div>
+        </div>
+
+        <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-3 shadow-sm mb-5 text-center">
+          <div id="current-time" class="text-3xl font-extrabold text-gray-900 font-mono tracking-wider">00:00:00</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-0">
+          <div class="bg-gray-50 rounded-2xl p-4 shadow-sm border border-gray-200">
+            <div class="text-xs text-gray-500 font-medium mb-2">Check in</div>
+            <div class="mb-4">
+              <div id="checkin-time" class="text-2xl font-extrabold text-gray-900">00:00</div>
+              <div class="text-xs text-gray-400 mt-1">Start Work 09:00</div>
+            </div>
+            <button id="checkin-btn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-lg text-sm transition-colors">Check In</button>
+          </div>
+
+          <div class="bg-gray-50 rounded-2xl p-4 shadow-sm border border-gray-200">
+            <div class="text-xs text-gray-500 font-medium mb-2">Check out</div>
+            <div class="mb-4">
+              <div id="checkout-time" class="text-2xl font-extrabold text-gray-900">00:00</div>
+              <div class="text-xs text-gray-400 mt-1">End Work 17:00</div>
+            </div>
+            <button id="checkout-btn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-lg text-sm transition-colors">Check Out</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 mb-5">
+        <span class="block text-sm font-semibold text-gray-700 mb-3">Quick Access</span>
+        <div class="flex gap-3">
+          <a href="../content/ticketing.html" class="flex-1 bg-white rounded-2xl px-4 py-3 flex flex-row items-center gap-3 text-left shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+            <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-orange-400 to-orange-300 flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 10v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 8v.01M17 8v.01" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold text-gray-700">Ticketing</span>
+          </a>
+
+          <a href="../content/devision.html" class="flex-1 bg-white rounded-2xl px-4 py-3 flex flex-row items-center gap-3 text-left shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+            <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-purple-500 to-purple-300 flex items-center justify-center flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="9" cy="9" r="2" stroke="white" stroke-width="2"/>
+                <circle cx="20" cy="20" r="2" stroke="white" stroke-width="2"/>
+                <circle cx="20" cy="9" r="2" stroke="white" stroke-width="2"/>
+                <path d="M9 11a2 2 0 0 1 2 2v6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 11v8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold text-gray-700">Division</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 overflow-y-auto">
+        <div class="bg-white rounded-[30px] shadow-lg p-5 pb-8 space-y-6 max-w-md mx-4 my-4 max-h-[90vh] overflow-y-auto relative">
+            <button id="closeCheckoutModal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl font-bold">&times;</button>
+            
+            <div class="w-full h-40 rounded-xl overflow-hidden border border-gray-200">
+               <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.300854833959!2d112.72890007410834!3d-7.3200629926880545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fb6e5dd89cf5%3A0x21a6d95d767987c4!2sPT.%20Graha%20Pena%20Jawa%20Pos!5e0!3m2!1sid!2sid!4v1767947384470!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="flex items-start gap-2 text-xs text-gray-600">
+                <i data-lucide="map-pin" class="w-4 h-4 text-gray-500 mt-0.5"></i>
+                <span>-7.319924654525783, 112.73150718139372</span>
+            </div>
+
+            <div class="space-y-3">
+                <h2 class="font-bold text-gray-800">Select Location</h2>
+                
+                <label class="flex items-start gap-3 p-4 border border-gray-200 rounded-2xl cursor-pointer hover:bg-gray-50 transition">
+                    <input type="radio" name="locationCheckout" value="WFO" class="mt-1 w-4 h-4 text-blue-600" checked>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm text-gray-700 uppercase">PT. PRAKHYA TAMA CAKRAWALA</span>
+                        <span class="text-[10px] text-gray-500 leading-tight mt-1">
+                            Jl. Ahmad Yani No. 88, Ketintang, Kec. Gayungan,<br>
+                            Surabaya, Jawa Timur 60231
+                        </span>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-4 border border-gray-200 rounded-2xl cursor-pointer hover:bg-gray-50 transition">
+                    <input type="radio" name="locationCheckout" value="WFH" class="mt-1 w-4 h-4 text-blue-600">
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm text-gray-700 uppercase">Remote</span>
+                        <span class="text-[10px] text-gray-500 leading-tight mt-1">
+                            Jalan pahlawan, Gresik<br>
+                            -2.020292, 112.2020292
+                        </span>
+                    </div>
+                </label>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="font-bold text-gray-800 text-sm">Notes <span class="text-gray-400 font-normal">(opsional)</span></h2>
+                <textarea id="notesCheckout" placeholder="Add any notes here" class="w-full h-32 p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-400 focus:outline-none text-sm resize-none"></textarea>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="font-bold text-gray-800 text-sm">Upload Photos <span class="text-gray-400 font-normal">(maks. 5)</span></h2>
+                
+                <input type="file" id="cameraInputCheckout" accept="image/*" class="hidden">
+                
+                <div class="flex flex-wrap gap-2">
+                    <div id="cameraTriggerCheckout" class="w-20 h-20 border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:bg-gray-50">
+                        <i data-lucide="camera" class="w-8 h-8 text-gray-400"></i>
+                    </div>
+                    <div id="previewContainerCheckout" class="flex flex-wrap gap-2"></div>
+                </div>
+                
+                <p id="fileNameCheckout" class="text-[10px] text-gray-500 italic mt-1"></p>
+            </div>
+
+            <button id="submitBtnCheckout" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 rounded-xl shadow-md shadow-blue-200 transition uppercase">
+                submit check out
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white p-6 rounded-lg shadow-lg max-w-sm mx-4">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4 text-center">Pemberitahuan</h3>
+            <p id="notificationMessage" class="text-gray-700 mb-4"></p>
+            <button id="closeNotification" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg">OK</button>
+        </div>
+    </div>
+
+    <div class="fixed bottom-6 left-0 right-0 flex flex-col items-center pointer-events-none gap-3">
+      <nav class="flex gap-2 px-3 py-1.5 bg-black/95 rounded-full shadow-2xl border border-white/10 pointer-events-auto mx-auto w-[92%] max-w-sm justify-between items-center">
+        <a class="flex-1 text-center" href="#">
+          <div class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-gradient-to-b from-blue-500 to-blue-600 transition-all">
+            <img src="https://static.vecteezy.com/system/resources/previews/021/948/181/non_2x/3d-home-icon-free-png.png" class="w-6 h-6" />
+          </div>
+        </a>
+        <a class="flex-1 text-center" href="schedule.html">
+          <div class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-white/10 text-white/90">
+            <img src="https://img.icons8.com/ios-glyphs/30/FFFFFF/calendar.png" class="w-6 h-6" />
+          </div>
+        </a>
+        <a class="flex-1 text-center" href="#">
+          <div class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-white/10 text-white/90">
+            <img src="https://img.icons8.com/win10/512w/FFFFFF/graph-report.png" class="w-6 h-6" />
+          </div>
+        </a>
+        <a class="flex-1 text-center" href="profile.html"> 
+          <div class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-white/10 text-white/90">
+           <img src="https://img.icons8.com/m_rounded/512w/FFFFFF/user.png" class="w-6 h-6" />
+          </div>
+        </a>
+      </nav>
+    </div>
+
+    <script>
+      (function () {
+        lucide.createIcons();
+
+        function pad(n) { return n < 10 ? '0' + n : n; }
+
+        function updateDisplay() {
+          const now = new Date();
+          const h = pad(now.getHours());
+          const m = pad(now.getMinutes());
+          const s = pad(now.getSeconds());
+          const timeShort = h + ':' + m;
+          
+          const timeEl = document.getElementById('current-time');
+          if (timeEl) timeEl.textContent = h + ':' + m + ':' + s;
+
+          const checkinTimeEl = document.getElementById('checkin-time');
+          if (checkinTimeEl) checkinTimeEl.textContent = timeShort;
+
+          const checkoutTimeEl = document.getElementById('checkout-time');
+          if (checkoutTimeEl) checkoutTimeEl.textContent = timeShort;
+
+          const dateEl = document.getElementById('summary-date');
+          if (dateEl) {
+            const dd = pad(now.getDate());
+            const mm = pad(now.getMonth() + 1);
+            const yyyy = now.getFullYear();
+            dateEl.textContent = dd + '/' + mm + '/' + yyyy;
+          }
+
+          const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+          const dayEl = document.getElementById('summary-day');
+          if (dayEl) dayEl.textContent = days[now.getDay()];
+
+          // Check for checkout notification
+          const currentHour = now.getHours();
+          const currentMinute = now.getMinutes();
+          const totalMin = currentHour * 60 + currentMinute;
+          const checkoutData = localStorage.getItem('userCheckOut');
+          if (totalMin > 17 * 60 + 30 && !checkoutData && !window.checkoutNotified) {
+            document.getElementById('notificationMessage').textContent = 'You have not checked out yet. Please remember to check out before leaving.';
+            document.getElementById('notificationModal').classList.remove('hidden');
+            window.checkoutNotified = true;
+          }
+        }
+
+        updateDisplay();
+        setInterval(updateDisplay, 1000);
+
+        const checkinBtn = document.getElementById('checkin-btn');
+        if (checkinBtn) {
+          checkinBtn.addEventListener('click', function() {
+            document.getElementById('checkinModal').classList.remove('hidden');
+          });
+        }
+
+        const checkoutBtn = document.getElementById('checkout-btn');
+        if (checkoutBtn) {
+          checkoutBtn.addEventListener('click', function() {
+            document.getElementById('checkoutModal').classList.remove('hidden');
+          });
+        }
+
+        const notificationBtn = document.getElementById('notification-btn');
+        if (notificationBtn) {
+          notificationBtn.addEventListener('click', function() {
+            window.location.href = '../content/notification.html';
+          });
+        }
+
+        // Modal event listeners for checkin
+        const cameraInput = document.getElementById('cameraInput');
+        const cameraTrigger = document.getElementById('cameraTrigger');
+        const previewContainer = document.getElementById('previewContainer');
+        const fileNameDisplay = document.getElementById('fileName');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Array untuk menyimpan semua file yang dipilih
+        let allFiles = [];
+
+        if (cameraTrigger) {
+          cameraTrigger.addEventListener('click', () => {
+            // Jika sudah 5 foto, jangan izinkan klik lagi
+            if (allFiles.length >= 5) {
+              alert("Maksimal 5 foto sudah tercapai.");
+              return;
+            }
+            cameraInput.click();
+          });
+        }
+
+        if (cameraInput) {
+          cameraInput.addEventListener('change', function() {
+            const newFiles = Array.from(this.files);
+
+            // Cek total jika file baru ditambahkan
+            if (allFiles.length + newFiles.length > 5) {
+              alert("Total foto tidak boleh lebih dari 5.");
+              this.value = ""; 
+              return;
+            }
+
+            newFiles.forEach(file => {
+              allFiles.push(file); // Tambahkan ke array utama
+              
+              const reader = new FileReader();
+              reader.onload = function(e) {
+                const imgWrapper = document.createElement('div');
+                imgWrapper.className = "relative w-20 h-20 rounded-xl overflow-hidden border border-gray-200 shadow-sm";
+                
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.className = "w-full h-full object-cover";
+                
+                imgWrapper.appendChild(img);
+                previewContainer.appendChild(imgWrapper);
+              }
+              reader.readAsDataURL(file);
+            });
+
+            fileNameDisplay.textContent = `${allFiles.length} foto terpilih`;
+            this.value = ""; // Reset input agar bisa memilih file yang sama jika perlu
+          });
+        }
+
+        if (submitBtn) {
+          submitBtn.addEventListener('click', () => {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            const timeString = `${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`;
+            
+            let status = "";
+            let diffMinutes = 0;
+
+            if (currentHour < 9 || (currentHour === 9 && currentMinute === 0)) {
+              status = "ontime";
+            } else {
+              status = "late";
+              diffMinutes = (currentHour * 60 + currentMinute) - (9 * 60);
+            }
+
+            const checkInData = {
+              time: timeString,
+              status: status,
+              delay: diffMinutes,
+              timestamp: now.getTime()
+            };
+            localStorage.setItem('userCheckIn', JSON.stringify(checkInData));
+
+            // Update button color based on time
+            const checkinBtn = document.getElementById('checkin-btn');
+            checkinBtn.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+
+            const totalMin = currentHour * 60 + currentMinute;
+            if (totalMin >= 7 * 60 && totalMin <= 9 * 60) {
+              checkinBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+            } else if (totalMin > 9 * 60 && totalMin <= 9 * 60 + 30) {
+              checkinBtn.classList.add('bg-orange-500', 'hover:bg-orange-600');
+            } else if (totalMin > 9 * 60 + 30) {
+              checkinBtn.classList.add('bg-red-500', 'hover:bg-red-600');
+            } else {
+              checkinBtn.classList.add('bg-gray-500', 'hover:bg-gray-600');
+            }
+
+            // Hide modal
+            document.getElementById('checkinModal').classList.add('hidden');
+          });
+        }
+
+        const closeCheckinModal = document.getElementById('closeCheckinModal');
+        if (closeCheckinModal) {
+          closeCheckinModal.addEventListener('click', () => {
+            document.getElementById('checkinModal').classList.add('hidden');
+          });
+        }
+
+        function updateNotificationBadge(count) {
+          const badge = document.querySelector('#notification-btn .badge');
+          if (count > 0) {
+            badge.textContent = count > 99 ? '99+' : count;
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+        }
+
+        // Modal event listeners for checkout
+        const cameraInputCheckout = document.getElementById('cameraInputCheckout');
+        const cameraTriggerCheckout = document.getElementById('cameraTriggerCheckout');
+        const previewContainerCheckout = document.getElementById('previewContainerCheckout');
+        const fileNameDisplayCheckout = document.getElementById('fileNameCheckout');
+        const submitBtnCheckout = document.getElementById('submitBtnCheckout');
+
+        // Array untuk menyimpan semua file yang dipilih
+        let allFilesCheckout = [];
+
+        if (cameraTriggerCheckout) {
+          cameraTriggerCheckout.addEventListener('click', () => {
+            // Jika sudah 5 foto, jangan izinkan klik lagi
+            if (allFilesCheckout.length >= 5) {
+              alert("Maksimal 5 foto sudah tercapai.");
+              return;
+            }
+            cameraInputCheckout.click();
+          });
+        }
+
+        if (cameraInputCheckout) {
+          cameraInputCheckout.addEventListener('change', function() {
+            const newFiles = Array.from(this.files);
+
+            // Cek total jika file baru ditambahkan
+            if (allFilesCheckout.length + newFiles.length > 5) {
+              alert("Total foto tidak boleh lebih dari 5.");
+              this.value = ""; 
+              return;
+            }
+
+            newFiles.forEach(file => {
+              allFilesCheckout.push(file); // Tambahkan ke array utama
+              
+              const reader = new FileReader();
+              reader.onload = function(e) {
+                const imgWrapper = document.createElement('div');
+                imgWrapper.className = "relative w-20 h-20 rounded-xl overflow-hidden border border-gray-200 shadow-sm";
+                
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.className = "w-full h-full object-cover";
+                
+                imgWrapper.appendChild(img);
+                previewContainerCheckout.appendChild(imgWrapper);
+              }
+              reader.readAsDataURL(file);
+            });
+
+            fileNameDisplayCheckout.textContent = `${allFilesCheckout.length} foto terpilih`;
+            this.value = ""; // Reset input agar bisa memilih file yang sama jika perlu
+          });
+        }
+
+        if (submitBtnCheckout) {
+          submitBtnCheckout.addEventListener('click', () => {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            const totalMin = currentHour * 60 + currentMinute;
+
+            if (totalMin < 17 * 60) {
+              document.getElementById('notificationMessage').textContent = 'It\'s not time to checkout yet.';
+              document.getElementById('notificationModal').classList.remove('hidden');
+              return;
+            }
+
+            const timeString = `${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`;
+            
+            let status = "";
+            let diffMinutes = 0;
+
+            if (totalMin >= 17 * 60 && totalMin <= 17 * 60 + 30) {
+              status = "ontime";
+            } else {
+              status = "late";
+              diffMinutes = totalMin - (17 * 60);
+            }
+
+            const checkOutData = {
+              time: timeString,
+              status: status,
+              delay: diffMinutes,
+              timestamp: now.getTime()
+            };
+            localStorage.setItem('userCheckOut', JSON.stringify(checkOutData));
+
+            // Update button color
+            const checkoutBtn = document.getElementById('checkout-btn');
+            checkoutBtn.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+            checkoutBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+
+            // Hide modal
+            document.getElementById('checkoutModal').classList.add('hidden');
+          });
+        }
+
+        const closeCheckoutModal = document.getElementById('closeCheckoutModal');
+        if (closeCheckoutModal) {
+          closeCheckoutModal.addEventListener('click', () => {
+            document.getElementById('checkoutModal').classList.add('hidden');
+          });
+        }
+
+        const closeNotification = document.getElementById('closeNotification');
+        if (closeNotification) {
+          closeNotification.addEventListener('click', () => {
+            document.getElementById('notificationModal').classList.add('hidden');
+          });
+        }
+
+        let notificationCount = 0;
+        updateNotificationBadge(notificationCount);
+      })();
+    </script>
+
+    <!-- Checkin Modal -->
+    <div id="checkinModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 overflow-y-auto">
+        <div class="bg-white rounded-[30px] shadow-lg p-5 pb-8 space-y-6 max-w-md mx-4 my-4 max-h-[90vh] overflow-y-auto relative">
+            <button id="closeCheckinModal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl font-bold">&times;</button>
+            
+            <div class="w-full h-40 rounded-xl overflow-hidden border border-gray-200">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.300854833959!2d112.72890007410834!3d-7.3200629926880545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fb6e5dd89cf5%3A0x21a6d95d767987c4!2sPT.%20Graha%20Pena%20Jawa%20Pos!5e0!3m2!1sid!2sid!4v1767947384470!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="flex items-start gap-2 text-xs text-gray-600">
+                <i data-lucide="map-pin" class="w-4 h-4 text-gray-500 mt-0.5"></i>
+                <span>-7.319924654525783, 112.73150718139372</span>
+            </div>
+
+            <div class="space-y-3">
+                <h2 class="font-bold text-gray-800">Select Location</h2>
+                
+                <label class="flex items-start gap-3 p-4 border border-gray-200 rounded-2xl cursor-pointer hover:bg-gray-50 transition">
+                    <input type="radio" name="location" value="WFO" class="mt-1 w-4 h-4 text-blue-600" checked>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm text-gray-700 uppercase">PT. PRAKHYA TAMA CAKRAWALA</span>
+                        <span class="text-[10px] text-gray-500 leading-tight mt-1">
+                            Jl. Ahmad Yani No. 88, Ketintang, Kec. Gayungan,<br>
+                            Surabaya, Jawa Timur 60231
+                        </span>
+                    </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-4 border border-gray-200 rounded-2xl cursor-pointer hover:bg-gray-50 transition">
+                    <input type="radio" name="location" value="WFH" class="mt-1 w-4 h-4 text-blue-600">
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm text-gray-700 uppercase">Remote</span>
+                        <span class="text-[10px] text-gray-500 leading-tight mt-1">
+                            Jalan pahlawan, Gresik<br>
+                            -2.020292, 112.2020292
+                        </span>
+                    </div>
+                </label>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="font-bold text-gray-800 text-sm">Notes <span class="text-gray-400 font-normal">(opsional)</span></h2>
+                <textarea id="notes" placeholder="Add any notes here" class="w-full h-32 p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-400 focus:outline-none text-sm resize-none"></textarea>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="font-bold text-gray-800 text-sm">Upload Photos <span class="text-gray-400 font-normal">(maks. 5)</span></h2>
+                
+                <input type="file" id="cameraInput" accept="image/*" class="hidden">
+                
+                <div class="flex flex-wrap gap-2">
+                    <div id="cameraTrigger" class="w-20 h-20 border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:bg-gray-50">
+                        <i data-lucide="camera" class="w-8 h-8 text-gray-400"></i>
+                    </div>
+                    <div id="previewContainer" class="flex flex-wrap gap-2"></div>
+                </div>
+                
+                <p id="fileName" class="text-[10px] text-gray-500 italic mt-1"></p>
+            </div>
+
+            <button id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 rounded-xl shadow-md shadow-blue-200 transition uppercase">
+                submit check in
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Existing script...
+
+        // Modal event listeners for checkin
+        lucide.createIcons();
+
+        const cameraInput = document.getElementById('cameraInput');
+        const cameraTrigger = document.getElementById('cameraTrigger');
+        const previewContainer = document.getElementById('previewContainer');
+        const fileNameDisplay = document.getElementById('fileName');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Array untuk menyimpan semua file yang dipilih
+        let allFiles = [];
+
+        if (cameraTrigger) {
+          cameraTrigger.addEventListener('click', () => {
+            // Jika sudah 5 foto, jangan izinkan klik lagi
+            if (allFiles.length >= 5) {
+              alert("Maksimal 5 foto sudah tercapai.");
+              return;
+            }
+            cameraInput.click();
+          });
+        }
+
+        if (cameraInput) {
+          cameraInput.addEventListener('change', function() {
+            const newFiles = Array.from(this.files);
+
+            // Cek total jika file baru ditambahkan
+            if (allFiles.length + newFiles.length > 5) {
+              alert("Total foto tidak boleh lebih dari 5.");
+              this.value = ""; 
+              return;
+            }
+
+            newFiles.forEach(file => {
+              allFiles.push(file); // Tambahkan ke array utama
+              
+              const reader = new FileReader();
+              reader.onload = function(e) {
+                const imgWrapper = document.createElement('div');
+                imgWrapper.className = "relative w-20 h-20 rounded-xl overflow-hidden border border-gray-200 shadow-sm";
+                
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.className = "w-full h-full object-cover";
+                
+                imgWrapper.appendChild(img);
+                previewContainer.appendChild(imgWrapper);
+              }
+              reader.readAsDataURL(file);
+            });
+
+            fileNameDisplay.textContent = `${allFiles.length} foto terpilih`;
+            this.value = ""; // Reset input agar bisa memilih file yang sama jika perlu
+          });
+        }
+
+        if (submitBtn) {
+          submitBtn.addEventListener('click', () => {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            const timeString = `${currentHour.toString().padStart(2, '0')}:${currentMinute.toString().padStart(2, '0')}`;
+            
+            let status = "";
+            let diffMinutes = 0;
+
+            if (currentHour < 9 || (currentHour === 9 && currentMinute === 0)) {
+              status = "ontime";
+            } else {
+              status = "late";
+              diffMinutes = (currentHour * 60 + currentMinute) - (9 * 60);
+            }
+
+            const checkInData = {
+              time: timeString,
+              status: status,
+              delay: diffMinutes,
+              timestamp: now.getTime()
+            };
+            localStorage.setItem('userCheckIn', JSON.stringify(checkInData));
+
+            // Update button color based on time
+            const checkinBtn = document.getElementById('checkin-btn');
+            checkinBtn.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+
+            const totalMin = currentHour * 60 + currentMinute;
+            if (totalMin >= 7 * 60 && totalMin <= 9 * 60) {
+              checkinBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+            } else if (totalMin > 9 * 60 && totalMin <= 9 * 60 + 30) {
+              checkinBtn.classList.add('bg-orange-500', 'hover:bg-orange-600');
+            } else if (totalMin > 9 * 60 + 30) {
+              checkinBtn.classList.add('bg-red-500', 'hover:bg-red-600');
+            } else {
+              checkinBtn.classList.add('bg-gray-500', 'hover:bg-gray-600');
+            }
+
+            // Hide modal
+            document.getElementById('checkinModal').classList.add('hidden');
+          });
+        const closeCheckinModal = document.getElementById('closeCheckinModal');
+        if (closeCheckinModal) {
+          closeCheckinModal.addEventListener('click', () => {
+            document.getElementById('checkinModal').classList.add('hidden');
+          });
+        }
+        }
+    </script>
+
+  </div>
+</body>
+</html>

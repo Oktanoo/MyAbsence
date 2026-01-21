@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule App</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: { primary: '#3b82f6' },
+                },
+            },
+            plugins: [
+                function ({ addUtilities }) {
+                    addUtilities({
+                        '.bg-app-gradient': { 'background-image': 'linear-gradient(to bottom, #0084ff 0%, #f0f9ff 30%, #ffffff 100%)', 'min-height': '100vh' },
+                        '.no-scrollbar': { '-ms-overflow-style': 'none', 'scrollbar-width': 'none' },
+                        '.no-scrollbar::-webkit-scrollbar': { 'display': 'none' }
+                    })
+                }
+            ]
+        }
+    </script>
+</head>
+<body class="bg-gray-100 flex justify-center min-h-screen font-sans">
+
+    <div class="w-full max-w-md bg-app-gradient relative overflow-hidden shadow-2xl">
+        <header class="px-6 text-gray-900 pt-8 pb-4">
+            <div class="flex justify-center">
+                <div class="bg-white px-8 py-2 rounded-full shadow-md">
+                    <span class="font-bold text-gray-800">Schedule</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="bg-white rounded-t-[3rem] shadow-xl w-full relative z-10 px-6 pt-8 pb-24 min-h-[80vh]">
+            
+            <div class="flex justify-between items-center mb-6">
+                <button id="add-schedule-btn" class="text-primary hover:text-blue-600 transition p-2 rounded-full border border-gray-200 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                </button>
+                <div class="bg-white shadow-md border border-gray-100 rounded-full px-4 py-2 flex items-center gap-3">
+                    <span id="summary-date" class="text-sm font-bold text-gray-800"></span>
+                    <div class="w-[1px] h-4 bg-gray-300"></div>
+                    <div class="flex items-center gap-1 text-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4">
+                            <path d="M12.75 12.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM7.5 15.75a.75.75 0 100-1.5 .75.75 0 000 1.5zM8.25 17.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM9.75 15.75a.75.75 0 100-1.5 .75.75 0 000 1.5zM10.5 17.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM12 15.75a.75.75 0 100-1.5 .75.75 0 000 1.5zM12.75 17.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM14.25 15.75a.75.75 0 100-1.5 .75.75 0 000 1.5zM15 17.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM16.5 15.75a.75.75 0 100-1.5 .75.75 0 000 1.5zM15 12.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM16.5 13.5a.75.75 0 100-1.5 .75.75 0 000 1.5z" />
+                            <path fill-rule="evenodd" d="M6.75 2.25A.75.75 0 017.5 3v1.5h9V3A.75.75 0 0118 3v1.5h.75a3 3 0 013 3v11.25a3 3 0 01-3 3H5.25a3 3 0 01-3-3V7.5a3 3 0 013-3H6V3a.75.75 0 01.75-.75zm13.5 9a1.5 1.5 0 00-1.5-1.5H5.25a1.5 1.5 0 00-1.5 1.5v7.5a1.5 1.5 0 001.5 1.5h13.5a1.5 1.5 0 001.5-1.5v-7.5z" clip-rule="evenodd" />
+                        </svg>
+                        <span id="summary-day" class="text-sm font-semibold text-gray-700"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="day-selector" class="flex items-start mb-8 no-scrollbar overflow-x-auto gap-3 pb-2 select-none">
+                </div>
+
+            <div class="flex items-center gap-3 mb-5">
+                <h3 id="schedule-heading" class="text-lg font-bold text-gray-800">Today's Schedule</h3>
+                <span id="schedule-count" class="bg-gray-100 text-gray-500 text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+            </div>
+
+            <div id="schedule-list-container" class="space-y-4">
+                </div>
+        </main>
+    </div>
+    
+    <div id="add-schedule-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-black/50">
+        <div class="absolute inset-0" onclick="closeModal()"></div> 
+        <div class="modal-content bg-white w-full max-w-md rounded-t-3xl p-6 shadow-2xl relative transition-transform duration-300 transform translate-y-full">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Add Schedule</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-red-500 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="add-schedule-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                    <input type="text" id="event-name" placeholder="Meeting with Client" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-primary focus:border-primary outline-none" required>
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex-1">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                        <input type="date" id="event-date" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-primary focus:border-primary outline-none" required>
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Time</label>
+                        <input type="time" id="event-time" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-primary focus:border-primary outline-none" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                    <input type="text" id="event-location" placeholder="Office / Zoom" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-primary focus:border-primary outline-none" required>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white font-semibold py-3 mt-4 rounded-xl hover:bg-blue-600 transition shadow-lg shadow-blue-200/50">
+                    Submit
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="fixed bottom-6 left-0 right-0 flex flex-col items-center pointer-events-none gap-3 z-40">
+        <nav class="flex gap-2 px-3 py-1.5 bg-black/95 rounded-full shadow-2xl border border-white/10 pointer-events-auto mx-auto w-[92%] max-w-sm justify-between items-center">
+            <a class="flex-1 text-center" href="home.html">
+                <div class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-white/10 text-white/90 transition-all hover:shadow-lg hover:-translate-y-0.5">
+                    <img src="https://static.vecteezy.com/system/resources/previews/021/948/181/non_2x/3d-home-icon-free-png.png" class="w-6 h-6" />
+                </div>
+            </a>
+
+            <a class="flex-1 text-center" href="schedule.html">
+                <div class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-gradient-to-b from-blue-500 to-blue-600 transition-all hover:shadow-lg hover:-translate-y-0.5">
+                    <img src="https://img.icons8.com/ios-glyphs/30/FFFFFF/calendar.png" class="w-6 h-6" />
+                </div>
+            </a>
+
+            <a class="flex-1 text-center" href="cuti.html">
+                <div class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-white/10 text-white/90 transition-all hover:shadow-lg hover:-translate-y-0.5">
+                    <img src="https://img.icons8.com/win10/512w/FFFFFF/graph-report.png" class="w-6 h-6" />
+                </div>
+            </a>
+            
+            <a class="flex-1 text-center" href="profile.html"> 
+                <div class="w-11 h-11 rounded-full inline-flex items-center justify-center bg-white/10 text-white/90 transition-all hover:shadow-lg hover:-translate-y-0.5">
+                    <img src="https://img.icons8.com/m_rounded/512w/FFFFFF/user.png" class="w-6 h-6" />
+                </div>
+            </a>
+        </nav>
+    </div>
+
+   <script>
+        let scheduleData = {};
+        
+        let currentActiveDate = ""; // Menyimpan tanggal yang sedang dilihat user
+
+        function pad(n) { return n < 10 ? '0' + n : n; }
+
+        // --- 2. RENDER LOGIC (Menampilkan Jadwal) ---
+        function renderScheduleList(dateStr) {
+            const container = document.getElementById('schedule-list-container');
+            const countBadge = document.getElementById('schedule-count');
+            const scheduleTitle = document.getElementById('schedule-heading');
+            
+            container.innerHTML = ''; // Hapus tampilan lama
+
+            // AMBIL DATA HANYA UNTUK TANGGAL YANG DIPILIH
+            const schedules = scheduleData[dateStr] || [];
+            
+            // Update jumlah jadwal (badge)
+            countBadge.textContent = schedules.length;
+            
+            if (schedules.length > 0) countBadge.classList.replace('bg-gray-100', 'bg-blue-100');
+            else countBadge.classList.replace('bg-blue-100', 'bg-gray-100');
+
+            if (schedules.length === 0) {
+                // JIKA KOSONG -> Tampilkan No Schedule
+                container.innerHTML = `
+                    <div class="text-center py-12 flex flex-col items-center justify-center opacity-60">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <h3 class="text-lg font-semibold text-gray-500">No Schedule</h3>
+                        <p class="text-xs text-gray-400">Tap + button to add schedule</p>
+                    </div>
+                `;
+            } else {
+                // Urutkan berdasarkan waktu
+                schedules.sort((a, b) => a.time.localeCompare(b.time));
+
+                schedules.forEach(item => {
+                    const html = `
+                        <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center gap-4 hover:shadow-md transition relative overflow-hidden group">
+                            <div class="absolute left-0 top-3 bottom-3 w-1 bg-primary rounded-r-full"></div>
+                            <div class="bg-blue-50 text-primary w-16 h-16 rounded-xl flex items-center justify-center font-bold text-sm shrink-0">
+                                ${item.time}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-base mb-1">${item.name}</h4>
+                                <div class="flex items-center text-xs text-gray-500 gap-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3 h-3">
+                                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                                    </svg>
+                                    ${item.location}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', html);
+                });
+            }
+        }
+
+        function updateDayIndicators() {
+            // Memberi titik hijau pada tanggal yang memiliki jadwal
+            document.querySelectorAll('.day-item').forEach(item => {
+                const dateKey = item.dataset.dateFull;
+                const existingDot = item.querySelector('.dot-indicator');
+                
+                if (scheduleData[dateKey] && scheduleData[dateKey].length > 0) {
+                    if (!existingDot) {
+                        item.insertAdjacentHTML('beforeend', `<div class="dot-indicator absolute top-2 right-2 w-2 h-2 bg-green-400 rounded-full border border-white"></div>`);
+                    }
+                } else {
+                    if (existingDot) existingDot.remove();
+                }
+            });
+        }
+
+        function generateCalendar() {
+            const daySelector = document.getElementById('day-selector');
+            daySelector.innerHTML = '';
+            
+            const today = new Date();
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+            // Generate 14 hari ke depan
+            for (let i = 0; i < 14; i++) {
+                const d = new Date();
+                d.setDate(today.getDate() + i);
+                
+                const dateStr = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; // Format YYYY-MM-DD
+                const dayName = days[d.getDay()];
+                const dayNum = d.getDate();
+                const isToday = i === 0;
+
+                const el = document.createElement('div');
+                el.className = `day-item flex flex-col items-center justify-center min-w-[70px] h-[85px] bg-white rounded-2xl border border-transparent cursor-pointer transition-all duration-300 relative ${isToday ? 'bg-blue-50 border-blue-100' : ''}`;
+                el.dataset.dateFull = dateStr;
+                el.dataset.dayName = dayName;
+                el.innerHTML = `
+                    <span class="day-num text-2xl font-bold text-gray-800 transition-colors">${dayNum}</span>
+                    <span class="day-name text-xs font-semibold text-gray-400 transition-colors">${dayName}</span>
+                `;
+
+                // Event Klik Tanggal
+                el.addEventListener('click', () => {
+                    setActiveDay(el);
+                });
+
+                daySelector.appendChild(el);
+            }
+
+            // Set hari ini sebagai aktif default
+            const firstDay = daySelector.firstElementChild;
+            if(firstDay) setActiveDay(firstDay);
+        }
+
+       function setActiveDay(element) {
+    // 1. Reset semua elemen ke tampilan default (Putih/Abu-abu)
+    document.querySelectorAll('.day-item').forEach(el => {
+        el.classList.remove('bg-blue-600', 'shadow-lg', 'scale-105');
+        el.classList.add('bg-white');
+        
+        // Reset warna teks ke abu-abu gelap
+        const num = el.querySelector('.day-num');
+        const name = el.querySelector('.day-name');
+        if (num) num.className = "day-num text-2xl font-bold text-gray-800 transition-colors";
+        if (name) name.className = "day-name text-xs font-semibold text-gray-400 transition-colors";
+    });
+
+    // 2. Set elemen yang diklik menjadi BIRU SOLID (tidak terlalu cerah)
+    element.classList.remove('bg-white');
+    element.classList.add('bg-blue-600', 'shadow-lg', 'scale-105');
+
+    // 3. Set teks di dalam elemen aktif menjadi PUTIH agar kontras
+    const activeNum = element.querySelector('.day-num');
+    const activeName = element.querySelector('.day-name');
+    if (activeNum) activeNum.className = "day-num text-2xl font-bold text-white transition-colors";
+    if (activeName) activeName.className = "day-name text-xs font-semibold text-white transition-colors";
+
+    // 4. Update data jadwal
+    currentActiveDate = element.dataset.dateFull;
+    
+    const dateObj = new Date(currentActiveDate);
+    document.getElementById('summary-date').textContent = `${pad(dateObj.getDate())}/${pad(dateObj.getMonth()+1)}/${dateObj.getFullYear()}`;
+    document.getElementById('summary-day').textContent = element.dataset.dayName;
+
+    renderScheduleList(currentActiveDate);
+}
+
+        // --- 4. FORM HANDLING ---
+        const modal = document.getElementById('add-schedule-modal');
+        const modalContent = modal.querySelector('.modal-content');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            // Auto set tanggal di form sesuai tanggal yang sedang dibuka
+            document.getElementById('event-date').value = currentActiveDate;
+            setTimeout(() => modalContent.classList.remove('translate-y-full'), 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.add('translate-y-full');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        document.getElementById('add-schedule-btn').addEventListener('click', openModal);
+
+        document.getElementById('add-schedule-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Ambil Input
+            const name = document.getElementById('event-name').value;
+            const date = document.getElementById('event-date').value; // YYYY-MM-DD
+            const time = document.getElementById('event-time').value;
+            const location = document.getElementById('event-location').value;
+
+            // --- LOGIKA UTAMA: Simpan ke Key Tanggal yang sesuai ---
+            if (!scheduleData[date]) {
+                scheduleData[date] = [];
+            }
+            
+            scheduleData[date].push({ name, time, location });
+
+            // Update indikator titik hijau (untuk semua tanggal)
+            updateDayIndicators();
+
+            // Jika user sedang melihat tanggal yang sama dengan input, refresh tampilan
+            if (date === currentActiveDate) {
+                renderScheduleList(currentActiveDate);
+            }
+
+            // Reset Form & Tutup
+            this.reset();
+            closeModal();
+        });
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            generateCalendar();
+        });
+
+    </script>
+</body>
+</html>

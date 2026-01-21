@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-sky-400 to-white flex justify-center items-start">
+
+  <div class="w-full max-w-sm mt-6 bg-white rounded-3xl shadow-lg p-6">
+
+    <div class="flex items-center mb-6">
+      <button onclick="window.location.href='../dashboard/profile.html'" class="text-gray-600 hover:text-gray-900">
+
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <h1 class="flex-1 text-center font-semibold text-gray-800">
+        Edit Profile
+      </h1>
+      <div class="w-5"></div>
+    </div>
+
+    <div class="flex flex-col items-center mb-6">
+      <label class="relative cursor-pointer">
+        <div class="w-24 h-24 rounded-full bg-gray-300 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-500"
+               fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <input type="file" class="hidden" />
+      </label>
+      <p class="text-sm text-gray-500 mt-2">
+        Click to upload new photo
+      </p>
+    </div>
+
+    <form class="space-y-4">
+      <div>
+        <label class="text-sm text-gray-600">Full Name</label>
+        <input type="text"
+               class="mt-1 w-full rounded-lg bg-gray-100 border border-gray-200 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-600">Email Address</label>
+        <input type="email"
+               class="mt-1 w-full rounded-lg bg-gray-100 border border-gray-200 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+
+      <div>
+        <label class="text-sm text-gray-600">Phone Number</label>
+        <input type="text"
+               class="mt-1 w-full rounded-lg bg-gray-100 border border-gray-200 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+
+      <button type="submit"
+              class="w-full mt-4 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">
+        Save Changes
+      </button>
+    </form>
+
+  </div>
+
+</body>
+</html>
